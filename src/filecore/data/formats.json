@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.0.0",
+  "categories": {
+    "images": {
+      "description": "Formats d'images",
+      "formats": {
+        "png": {
+          "name": "Portable Network Graphics",
+          "extensions": [".png"],
+          "mime_types": ["image/png"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "89504E470D0A1A0A"
+            }
+          ],
+          "metadata": {
+            "lossless": true,
+            "transparency": true,
+            "animated": false
+          }
+        },
+        "jpeg": {
+          "name": "JPEG",
+          "extensions": [".jpg", ".jpeg"],
+          "mime_types": ["image/jpeg"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "FFD8FF"
+            }
+          ],
+          "metadata": {
+            "lossless": false,
+            "transparency": false,
+            "animated": false
+          }
+        },
+        "webp": {
+          "name": "WebP",
+          "extensions": [".webp"],
+          "mime_types": ["image/webp"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "52494646",
+              "additional_checks": [
+                {
+                  "offset": 8,
+                  "hex": "57454250"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "lossless": true,
+            "transparency": true,
+            "animated": true
+          }
+        }
+      }
+    },
+    "documents": {
+      "description": "Formats de documents",
+      "formats": {
+        "pdf": {
+          "name": "Portable Document Format",
+          "extensions": [".pdf"],
+          "mime_types": ["application/pdf"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "255044462D"
+            }
+          ],
+          "metadata": {
+            "editable": false
+          }
+        }
+      }
+    },
+    "archives": {
+      "description": "Formats d'archives",
+      "formats": {
+        "zip": {
+          "name": "ZIP Archive",
+          "extensions": [".zip"],
+          "mime_types": ["application/zip", "application/x-zip-compressed"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "504B0304"
+            }
+          ],
+          "metadata": {
+            "compression": true,
+            "supports_encryption": true
+          }
+        },
+        "gzip": {
+          "name": "GZIP",
+          "extensions": [".gz"],
+          "mime_types": ["application/gzip"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "1F8B"
+            }
+          ],
+          "metadata": {
+            "compression": true,
+            "supports_encryption": false
+          }
+        }
+      }
+    },
+    "executables": {
+      "description": "Formats d'exécutables et de bibliothèques",
+      "formats": {
+        "elf": {
+          "name": "Executable and Linkable Format",
+          "extensions": [".elf", ".so"],
+          "mime_types": ["application/x-elf"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "7F454C46"
+            }
+          ],
+          "metadata": {
+            "platform": "unix",
+            "binary": true
+          }
+        },
+        "pe": {
+          "name": "Portable Executable",
+          "extensions": [".exe", ".dll"],
+          "mime_types": ["application/vnd.microsoft.portable-executable"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "4D5A"
+            }
+          ],
+          "metadata": {
+            "platform": "windows",
+            "binary": true
+          }
+        },
+        "macho": {
+          "name": "Mach-O",
+          "extensions": [".dylib"],
+          "mime_types": ["application/x-mach-binary"],
+          "signatures": [
+            {
+              "offset": 0,
+              "hex": "FEEDFACE"
+            },
+            {
+              "offset": 0,
+              "hex": "FEEDFACF"
+            },
+            {
+              "offset": 0,
+              "hex": "CEFAEDFE"
+            },
+            {
+              "offset": 0,
+              "hex": "CFFAEDFE"
+            }
+          ],
+          "metadata": {
+            "platform": "macos",
+            "binary": true
+          }
+        }
+      }
+    }
+  }
+}

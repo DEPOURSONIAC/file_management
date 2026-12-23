@@ -1,4 +1,4 @@
-# FileCore
+# file_management
 
 > **Universal File Processing Platform**
 >
@@ -13,11 +13,11 @@
 
 ## 1. Présentation du projet
 
-FileCore est une application locale de traitement et de transformation de fichiers.
+file_management est une application locale de traitement et de transformation de fichiers.
 
 Son objectif est de regrouper dans un seul logiciel plusieurs outils permettant de manipuler, convertir, analyser et gérer différents types de fichiers.
 
-FileCore proposera deux interfaces complémentaires :
+file_management proposera deux interfaces complémentaires :
 
 - **CLI** : interface en ligne de commande pour les opérations et l'automatisation.
 - **GUI** : interface graphique pour une utilisation visuelle et intuitive.
@@ -74,10 +74,10 @@ Une fonctionnalité nécessitant un outil externe devra signaler clairement son 
 
 ## 3. Architecture générale
 
-FileCore repose sur une architecture modulaire organisée autour d'un moteur central.
+file_management repose sur une architecture modulaire organisée autour d'un moteur central.
 
 ```text
-                    FILECORE
+                    file_management
                         |
               +---------+---------+
               |                   |
@@ -149,10 +149,10 @@ FileCore repose sur une architecture modulaire organisée autour d'un moteur cen
 La structure initiale sera volontairement modulaire, sans créer prématurément des composants inutiles.
 
 ```text
-FileCore/
+file_management/
 │
 ├── src/
-│   └── filecore/
+│   └── file_management/
 │       │
 │       ├── __init__.py
 │       │
@@ -235,7 +235,7 @@ Cette arborescence représente la structure cible de la première version. Les m
 
 ## 5. Registre central des formats
 
-FileCore utilisera un catalogue central nommé `formats.json`.
+file_management utilisera un catalogue central nommé `formats.json`.
 
 Ce fichier constituera la référence des formats pris en charge.
 
@@ -454,7 +454,7 @@ Les droits d'auteur, les conditions d'utilisation des plateformes et les restric
 
 ## 7. Sécurité et confidentialité
 
-La sécurité est une priorité de FileCore.
+La sécurité est une priorité de file_management.
 
 Principes :
 
@@ -555,9 +555,9 @@ Les tests accompagneront le développement de chaque composant.
 
 ### Phase 5 — CLI
 
-- [ ] Commande `filecore --help`.
-- [ ] Commande `filecore info`.
-- [ ] Commande `filecore convert`.
+- [ ] Commande `file_management --help`.
+- [ ] Commande `file_management info`.
+- [ ] Commande `file_management convert`.
 - [ ] Messages d'erreur.
 - [ ] Affichage de progression.
 
@@ -619,7 +619,7 @@ Ces langages ne seront intégrés que lorsqu'un besoin technique réel le justif
 
 ## 11. Philosophie de développement
 
-FileCore est un projet d'ingénierie logicielle et d'apprentissage.
+file_management est un projet d'ingénierie logicielle et d'apprentissage.
 
 Le développement suivra plusieurs principes :
 
@@ -639,8 +639,8 @@ Chaque étape devra produire un résultat fonctionnel et vérifiable.
 
 Construire une application locale, polyvalente et évolutive permettant de comprendre, manipuler, convertir et transformer des fichiers depuis une interface cohérente.
 
-FileCore ne doit pas être simplement une collection de convertisseurs.
+file_management ne doit pas être simplement une collection de convertisseurs.
 
 Il doit devenir une véritable plateforme de traitement de fichiers.
 
-**FileCore — Understand. Process. Transform.**
+**file_management — Understand. Process. Transform.**

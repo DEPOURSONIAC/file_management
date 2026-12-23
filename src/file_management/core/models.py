@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Modèles de données utilisés par le coeur de FileCore."""
+"""Modèles de données utilisés par le coeur de file_management."""
 
 # Modules
 from dataclasses import dataclass, field
@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True, slots=True)# frozen = empêcher de modifier les attributs; slots = créer des emplacements prédéfinis
 
 class FormatInfo:
-    """Décrit un format de fichier connu par FileCore."""
+    """Décrit un format de fichier connu par file_management."""
 
     id: str # "png"
     name: str # "Portable Network Graphics"

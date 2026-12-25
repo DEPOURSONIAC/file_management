@@ -28,6 +28,12 @@ class FormatRegistry:
         self.__extensions: dict[str, FormatInfo] = dict() # Les filles: jpeg et jpg appartiennent à JPEG => self.__extensions = {".jpg": jpeg, ".jpeg": jpeg, ".png": png}
         self.__categories: dict[str, list[FormatInfo]] = dict() # La grand mure: Image/ vidéo/ documents/ exécutables => self.__categories = {"images": [jpeg, png]}
 
+        # Les données brutes chargées depuis le fichier JSON
+        self.__data: dict = dict()
+
+        # Chargement du registre
+        self._load()
+        
     # Méthodes privées
 
     def _load(self) -> None:
@@ -52,21 +58,19 @@ class FormatRegistry:
             with self.__json_path.open("r", encoding="utf-8") as file:
                 data = json.load(file)
 
-        # from error => # L'enchaînement explicite des exceptions (exception chaining).
-        # Je déclenche cette nouvelle exception à cause de cette exception précédente. »
+        # from error => L'enchaînement explicite des exceptions (exception chaining).
+        # Je déclenche cette nouvelle exception à cause de cette exception précédente. 
         # Python conserve alors les deux informations :
         except json.JSONDecodeError as error:
             raise RegistryError(f"Le fichier JSON est invalide : {error}") from error
         except (OSError, UnicodeDecodeError) as error:
             raise RegistryError(f"Impossible de lire le registre : {error}") from error
 
-        # 4. Vérifier le type de la racine JSON
+        # Vérifier le type de la racine JSON
         if not isinstance(data, dict):
-            raise RegistryError(
-                "La racine du fichier JSON doit être un objet."
-            )
+            raise RegistryError("La racine du fichier JSON doit être un objet.")
 
-        # 5. Valider les données
+        # Valider les données
         self._validate(data)
 
         # 6. Construire les index
@@ -89,6 +93,15 @@ class FormatRegistry:
         pass
 
     # Méthodes publiques
+
+    def get_data(self) -> dict:
+       """
+       Récupère les données brutes du registre.
+
+       Returns:
+           Les données chargées depuis le fichier JSON.
+       """
+       return self.__data
 
     def get_format(self, format_id: str) -> FormatInfo | None:
         """

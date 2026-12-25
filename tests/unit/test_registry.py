@@ -1,0 +1,67 @@
+# coding: utf-8
+"""
+Tests du registre des formats de fichiers.
+"""
+
+# Modules
+from pathlib import Path
+from src.file_management.core.registry import FormatRegistry
+from src.file_management.core.exceptions import RegistryError
+
+
+# Constants
+GREEN = "\033[92m"
+RED = "\033[91m"
+RESET = "\033[0m"
+
+
+# Functions
+def test_registry_file_not_found() -> None:
+    """
+    Vérifie le comportement avec un fichier JSON inexistant.
+    """
+    name: str = "fichier_inexistant.json"
+
+    try:
+        FormatRegistry(name)
+        print(f"{GREEN}[PASS]{RESET} {name}")
+
+    except RegistryError:
+        print(f"{RED}[FAIL]{RESET} {name}")
+
+
+def test_registry_file_exists() -> None:
+    """
+    Vérifie le chargement du fichier JSON existant.
+    """
+    name: str = "src/file_management/data/formats.json"
+    json_path = Path(name)
+
+    try:
+        # Création du registre
+        registry = FormatRegistry(json_path)
+
+        # Vérification des données brutes du JSON
+        data = registry.get_data()
+
+        assert isinstance(data, dict), "Les données chargées ne sont pas un dictionnaire."
+        assert "categories" in data, "La clé 'categories' est absente."
+
+        print(f"{GREEN}[PASS]{RESET} {name}")
+        print(f"\n--- DONNÉES DU REGISTRE ---\n{data}")
+
+    except (RegistryError, AssertionError) as error:
+        print(f"{RED}[FAIL]{RESET} {name} : {error}")
+
+
+# Main
+if __name__ == "__main__":
+    # python3 -m tests.unit.test_registry
+    """
+    It's the test_registry program.
+    """
+
+    print("\n--- TESTS DU FORMAT REGISTRY ---\n")
+
+    test_registry_file_not_found()
+    test_registry_file_exists()

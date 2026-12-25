@@ -33,8 +33,45 @@ class FormatRegistry:
     def _load(self) -> None:
         """
         Charge les données du registre depuis le fichier JSON.
+
+        Raises:
+            RegistryError: Si le fichier est introuvable, illisible
+                        ou contient un JSON invalide.
         """
-        pass
+
+        # Vérifier l'existence du fichier
+        if not self.__json_path.exists():
+            raise RegistryError(f"Fichier du registre introuvable : {self.__json_path}")
+
+        # Vérifier qu'il s'agit bien d'un fichier
+        if not self.__json_path.is_file():
+            raise RegistryError(f"Le chemin indiqué n'est pas un fichier : {self.__json_path}")
+
+        # Charger les données JSON
+        try:
+            with self.__json_path.open("r", encoding="utf-8") as file:
+                data = json.load(file)
+
+        # from error => # L'enchaînement explicite des exceptions (exception chaining).
+        # Je déclenche cette nouvelle exception à cause de cette exception précédente. »
+        # Python conserve alors les deux informations :
+        except json.JSONDecodeError as error:
+            raise RegistryError(f"Le fichier JSON est invalide : {error}") from error
+        except (OSError, UnicodeDecodeError) as error:
+            raise RegistryError(f"Impossible de lire le registre : {error}") from error
+
+        # 4. Vérifier le type de la racine JSON
+        if not isinstance(data, dict):
+            raise RegistryError(
+                "La racine du fichier JSON doit être un objet."
+            )
+
+        # 5. Valider les données
+        self._validate(data)
+
+        # 6. Construire les index
+        self.__data = data
+        self._build_indexes()
 
     def _validate(self, data: dict) -> None:
         """

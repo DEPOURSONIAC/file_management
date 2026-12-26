@@ -77,14 +77,106 @@ class FormatRegistry:
         self.__data = data
         self._build_indexes()
 
+    
     def _validate(self, data: dict) -> None:
         """
         Vérifie la structure et la validité des données du registre.
 
-        Args:
-            data: Données chargées depuis le fichier JSON.
+        J'ai pas mal galéré à faire cette fonction, surtout pour comprendre
+        comment vérifier toutes les données du fichier JSON.
+
+        J'ai dû faire pas mal de recherches sur Google, regarder des tutos
+        YouTube, demander de l'aide à l'IA et lire des discussions sur Reddit.
+
+        Je pense que la fonction est maintenant opérationnelle. J'ai fait
+        plusieurs tests pour vérifier son fonctionnement, mais je ne suis
+        pas à l'abri d'avoir oublié quelque chose ou d'avoir fait une erreur
+        quelque part. Elle pourra donc être améliorée par la suite.
         """
-        pass
+
+        # Vérifier la version du schéma
+        if data.get("schema_version") != 1:
+            raise RegistryError("Version du schéma invalide ou non supportée.")
+
+        # Vérifier la version du catalogue
+        if not isinstance(data.get("catalog_version"), str):
+            raise RegistryError("La version du catalogue est invalide.")
+
+        #  Vérifier les catégories
+        categories = data.get("categories")
+
+        if not isinstance(categories, dict) or not categories:
+            raise RegistryError("Les catégories sont invalides.")
+
+        #  Parcourir les catégories
+        for category_id, category_data in categories.items():
+
+            if not isinstance(category_data, dict):
+                raise RegistryError(f"Catégorie invalide : {category_id}")
+
+            if not isinstance(category_data.get("description"), str):
+                raise RegistryError(f"Description invalide : {category_id}")
+
+            formats = category_data.get("formats")
+
+            if not isinstance(formats, dict) or not formats:
+                raise RegistryError(f"Formats invalides : {category_id}")
+
+            # Parcourir les formats
+            for format_id, format_data in formats.items():
+
+                if not isinstance(format_data, dict):
+                    raise RegistryError(f"Format invalide : {format_id}")
+
+                if not isinstance(format_data.get("name"), str):
+                    raise RegistryError(f"Nom invalide : {format_id}")
+
+                # Vérifier les extensions
+                extensions = format_data.get("extensions")
+
+                if not isinstance(extensions, list) or not extensions:
+                    raise RegistryError(f"Extensions invalides : {format_id}")
+
+                for extension in extensions:
+                    if not isinstance(extension, str) or not extension.startswith("."):
+                        raise RegistryError(f"Extension invalide : {format_id}")
+
+                # Vérifier les MIME types
+
+                mime_types = format_data.get("mime_types")
+                if not isinstance(mime_types, list):
+                    raise RegistryError(f"MIME types invalides : {format_id}")
+
+                # Vérifier les signatures
+                signatures = format_data.get("signatures")
+
+                if not isinstance(signatures, list):
+                    raise RegistryError(f"Signatures invalides : {format_id}")
+
+                for signature in signatures:
+
+                    if not isinstance(signature, dict):
+                        raise RegistryError(f"Signature invalide : {format_id}")
+
+                    if type(signature.get("offset")) is not int or signature["offset"] < 0:
+                        raise RegistryError(f"Offset invalide : {format_id}")
+
+                    hex_value = signature.get("hex")
+
+                    if not isinstance(hex_value, str):
+                        raise RegistryError(f"Signature hexadécimale invalide : {format_id}")
+
+                    try:
+                        bytes.fromhex(hex_value)
+                    except ValueError as error:
+                        raise RegistryError(f"Signature hexadécimale invalide : {format_id}") from error
+
+                # Vérifier les métadonnées
+                metadata = format_data.get("metadata", {})
+
+                if not isinstance(metadata, dict):
+                    raise RegistryError(f"Métadonnées invalides : {format_id}")
+
 
     def _build_indexes(self) -> None:
         """

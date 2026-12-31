@@ -182,7 +182,51 @@ class FormatRegistry:
         """
         Construit les index permettant de rechercher rapidement les formats.
         """
-        pass
+
+        # Dictionnaires temporaires
+        formats: dict[str, FormatInfo] = {}
+        extensions: dict[str, FormatInfo] = {}
+        categories: dict[str, list[FormatInfo]] = {}
+
+        # Parcourir les catégories
+        for category_id, category_data in self.__data["categories"].items():
+
+            # Créer la liste des formats de cette catégorie
+            categories[category_id] = []
+
+            # Parcourir les formats de la catégorie
+            for format_id, format_data in category_data["formats"].items():
+
+                # Vérifier que l'identifiant du format n'existe pas déjà
+                if format_id in formats:
+                    raise RegistryError(f"Identifiant de format dupliqué : {format_id}")
+
+                # Créer l'objet FormatInfo
+                format_info = FormatInfo(id=format_id, name=format_data["name"], category=category_id, extensions=tuple(format_data["extensions"]), mime_types=tuple(format_data["mime_types"]), signatures=tuple(format_data["signatures"]), metadata=format_data.get("metadata", {}).copy())
+
+                # Ajouter le format dans l'index principal
+                formats[format_id] = format_info
+
+                # Ajouter le format dans sa catégorie
+                categories[category_id].append(format_info)
+
+                # Indexer chaque extension
+                for extension in format_info.extensions:
+
+                    # Normaliser l'extension
+                    extension = extension.lower()
+
+                    # Vérifier les doublons d'extensions
+                    if extension in extensions:
+                        raise RegistryError(f"Extension déjà utilisée : {extension}")
+
+                    # Associer l'extension au format
+                    extensions[extension] = format_info
+
+        # Remplacer les index de la classe par les index construits
+        self.__formats = formats
+        self.__extensions = extensions
+        self.__categories = categories
 
     # Méthodes publiques
 
@@ -219,7 +263,7 @@ class FormatRegistry:
         """
         pass
 
-    def get_category(self, category: str) -> tuple[FormatInfo, ...]:
+    def get_category(self, category: str) -> dict[str, list[FormatInfo]] | None:
         """
         Récupère tous les formats appartenant à une catégorie.
 
@@ -231,11 +275,29 @@ class FormatRegistry:
         """
         pass
 
-    def get_all_formats(self) -> tuple[FormatInfo, ...]:
+    def get_all_formats(self) -> dict[str, FormatInfo]:
         """
         Récupère l'ensemble des formats disponibles dans le registre.
 
         Returns:
-            Un tuple contenant tous les formats enregistrés.
+            Un dict contenant tous les formats enregistrés.
         """
-        pass
+        return self.__formats
+
+    def get_all_categories(self) -> dict[str, list[FormatInfo]]:
+            """
+            Récupère l'ensemble des categories disponibles dans le registre.
+    
+            Returns:
+                Un tuple contenant tous les categories enregistrés.
+            """
+            return self.__categories
+
+    def get_all_extensions(self) -> dict[str, FormatInfo]:
+            """
+            Récupère l'ensemble des extensions disponibles dans le registre.
+    
+            Returns:
+                Un dict contenant tous les extensions enregistrés.
+            """
+            return self.__extensions

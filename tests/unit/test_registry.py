@@ -54,6 +54,46 @@ def test_registry_file_exists() -> None:
         print(f"{RED}[FAIL]{RESET} {name} : {error}")
 
 
+def test_registry_indexes() -> None:
+    """
+    Vérifie et affiche les index du Registry :
+    formats, extensions et catégories.
+    """
+
+    name: str = "src/file_management/data/formats.json"
+
+    try:
+        # Création du registre
+        registry = FormatRegistry(name)
+
+        
+        print(f"\n{GREEN}[PASS]{RESET} Index du Registry construits")
+
+        # Afficher les formats
+        print("\n--- FORMATS ---")
+
+        for format_id, format_info in registry.get_all_formats().items():
+            print(f"{format_id} : {format_info}")
+
+        # Afficher les extensions
+        print("\n--- EXTENSIONS ---")
+
+        for extension, format_info in registry.get_all_extensions().items():
+            print(f"{extension} -> {format_info.id}")
+
+        # Afficher les catégories
+        print("\n--- CATÉGORIES ---")
+
+        for category, formats in registry.get_all_categories().items():
+            print(f"\n{category.upper()} :")
+
+            for format_info in formats:
+                print(f"  - {format_info.id} : {format_info.name}")
+
+
+    except RegistryError as error:
+        print(f"{RED}[FAIL]{RESET} {name} : {error}")
+
 # Main
 if __name__ == "__main__":
     # python3 -m tests.unit.test_registry
@@ -65,3 +105,4 @@ if __name__ == "__main__":
 
     test_registry_file_not_found()
     test_registry_file_exists()
+    test_registry_indexes()

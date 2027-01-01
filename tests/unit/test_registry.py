@@ -103,6 +103,18 @@ if __name__ == "__main__":
 
     print("\n--- TESTS DU FORMAT REGISTRY ---\n")
 
+    # TEST 1 : Chargement des fichiers
+    print("\n----- TEST N°1 : CHARGEMENT -----\n")
+
     test_registry_file_not_found()
     test_registry_file_exists()
+
+    # TEST 2 : GET généraux
+    print("\n----- TEST N°2 : GET GÉNÉRAUX -----\n")
+
     test_registry_indexes()
+
+    # TEST 3 : Filtrage
+    print("\n----- TEST N°3 : FILTRAGE -----\n")
+
+    # À ajouter progressivement

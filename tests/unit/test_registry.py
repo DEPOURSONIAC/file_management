@@ -94,6 +94,46 @@ def test_registry_indexes() -> None:
     except RegistryError as error:
         print(f"{RED}[FAIL]{RESET} {name} : {error}")
 
+
+def test_registry_filter() -> None:
+    """
+    Teste la recherche de formats par identifiant.
+    """
+    name: str = "src/file_management/data/formats.json"
+
+    try:
+        registry = FormatRegistry(name)
+
+        print("\n--- TEST GET FORMAT ---")
+
+        # Test 1 : Format existant
+        name = "png"
+        format_info = registry.get_format(name)
+        print(f"Recherche : {name}")
+        print(f"Résultat : {format_info}")
+
+        # Test 2 : Format avec majuscules
+        name = "PNG"
+        format_info = registry.get_format(name)
+        print(f"\nRecherche : {name}")
+        print(f"Résultat : {format_info}")
+
+        # Test 3 : Autre format existant
+        name = "jpg"
+        format_info = registry.get_format(name)
+        print(f"\nRecherche : {name}")
+        print(f"Résultat : {format_info}")
+
+        # Test 4 : Format inexistant
+        name = "machin"
+        format_info = registry.get_format(name)
+        print(f"\nRecherche : {name}")
+        print(f"Résultat : {format_info}")
+
+    except RegistryError as error:
+        print(f"{RED}[FAIL]{RESET} Test de filtrage : {error}")
+
+
 # Main
 if __name__ == "__main__":
     # python3 -m tests.unit.test_registry
@@ -117,4 +157,4 @@ if __name__ == "__main__":
     # TEST 3 : Filtrage
     print("\n----- TEST N°3 : FILTRAGE -----\n")
 
-    # À ajouter progressivement
+    test_registry_filter()

@@ -249,7 +249,7 @@ class FormatRegistry:
         Returns:
             Le format correspondant ou None s'il est introuvable.
         """
-        pass
+        return self.__formats.get(format_id.lower())
 
     def get_format_by_extension(self, extension: str ) -> FormatInfo | None:
         """

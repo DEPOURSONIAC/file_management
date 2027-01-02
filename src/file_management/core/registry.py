@@ -263,17 +263,18 @@ class FormatRegistry:
         """
         pass
 
-    def get_category(self, category: str) -> dict[str, list[FormatInfo]] | None:
+    def get_category(self, category: str) -> list[FormatInfo] | None:
         """
         Récupère tous les formats appartenant à une catégorie.
 
         Args:
-            category: Nom de la catégorie recherchée (ex: "images").
+            category: Identifiant de la catégorie recherchée (ex: "images").
 
         Returns:
-            Un tuple contenant les formats de la catégorie.
+            Une liste contenant les formats de la catégorie,
+            ou None si la catégorie est introuvable.
         """
-        pass
+        return self.__categories.get(category.lower())
 
     def get_all_formats(self) -> dict[str, FormatInfo]:
         """

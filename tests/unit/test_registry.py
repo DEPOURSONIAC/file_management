@@ -133,6 +133,12 @@ def test_registry_filter() -> None:
     except RegistryError as error:
         print(f"{RED}[FAIL]{RESET} Test de filtrage : {error}")
 
+def test_registry_category() -> None:
+    """
+    Teste la recherche de categorie par identifiant.
+    """
+     
+    pass
 
 # Main
 if __name__ == "__main__":
@@ -158,3 +164,5 @@ if __name__ == "__main__":
     print("\n----- TEST N°3 : FILTRAGE -----\n")
 
     test_registry_filter()
+
+    test_registry_category()

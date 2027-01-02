@@ -135,10 +135,41 @@ def test_registry_filter() -> None:
 
 def test_registry_category() -> None:
     """
-    Teste la recherche de categorie par identifiant.
+    Teste la recherche de catégories par identifiant.
     """
-     
-    pass
+    name: str = "src/file_management/data/formats.json"
+
+    try:
+        registry = FormatRegistry(name)
+
+        print("\n--- TEST GET CATEGORY ---")
+
+        # Test 1 : Catégorie existante
+        category = "images"
+        formats = registry.get_category(category)
+        print(f"Recherche : {category}")
+        print(f"Résultat : {formats}")
+
+        # Test 2 : Catégorie avec majuscules
+        category = "IMAGES"
+        formats = registry.get_category(category)
+        print(f"\nRecherche : {category}")
+        print(f"Résultat : {formats}")
+
+        # Test 3 : Autre catégorie existante
+        category = "documents"
+        formats = registry.get_category(category)
+        print(f"\nRecherche : {category}")
+        print(f"Résultat : {formats}")
+
+        # Test 4 : Catégorie inexistante
+        category = "machin"
+        formats = registry.get_category(category)
+        print(f"\nRecherche : {category}")
+        print(f"Résultat : {formats}")
+
+    except RegistryError as error:
+        print(f"{RED}[FAIL]{RESET} Test de recherche par catégorie : {error}")
 
 # Main
 if __name__ == "__main__":
